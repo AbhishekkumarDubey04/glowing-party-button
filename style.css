@@ -107,3 +107,56 @@ body.bg-luffy {
     position: relative;
     z-index: 2;
 }
+
+#content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+}
+
+#name-input {
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    width: 80%;
+    max-width: 300px;
+    outline: none;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#name-input:focus {
+    border-color: #ffe600;
+    box-shadow: 0 0 15px rgba(255, 230, 0, 0.3);
+}
+
+#name-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+#welcome-message {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #ffe600;
+    text-shadow: 0 0 15px rgba(255, 230, 0, 0.6);
+    text-align: center;
+    animation: zoomIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes zoomIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

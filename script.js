@@ -1,11 +1,24 @@
 const btn = document.getElementById('glow-btn');
+const input = document.getElementById('name-input');
+const contentContainer = document.getElementById('content-container');
+const welcomeMessage = document.getElementById('welcome-message');
 
 btn.addEventListener('click', (e) => {
+    const name = input.value.trim();
+    if (!name) {
+        input.style.borderColor = '#ff0000';
+        setTimeout(() => input.style.borderColor = '', 1000);
+        return;
+    }
 
     // Determine the button's position relative to the viewport
     const rect = btn.getBoundingClientRect();
     const x = (rect.left + rect.width / 2) / window.innerWidth;
     const y = (rect.top + rect.height / 2) / window.innerHeight;
+
+    contentContainer.style.display = 'none';
+    welcomeMessage.textContent = `Welcome ${name}!`;
+    welcomeMessage.style.display = 'block';
 
     // Fire confetti from the button's center
     const duration = 2000;
