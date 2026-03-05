@@ -1,6 +1,7 @@
 const btn = document.getElementById('glow-btn');
 
 btn.addEventListener('click', (e) => {
+
     // Determine the button's position relative to the viewport
     const rect = btn.getBoundingClientRect();
     const x = (rect.left + rect.width / 2) / window.innerWidth;
