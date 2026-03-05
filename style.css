@@ -1,0 +1,96 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0f0f13; /* Very dark modern background */
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}
+
+.box {
+    width: 450px;
+    height: 350px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+#glow-btn {
+    position: relative;
+    padding: 20px 45px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #332b00;
+    background-color: #c4a32a; /* Dull yellow */
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    outline: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1;
+}
+
+/* Base glowing empty state */
+#glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50px;
+    background-color: #ffe600; /* Bright yellow */
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+    box-shadow: 0 0 20px #ffe600, 0 0 60px #ffe600, 0 0 100px #ffe600;
+}
+
+/* Hover Effects */
+#glow-btn:hover {
+    transform: scale(1.1) translateY(-5px);
+    background-color: #ffe600;
+    color: #000;
+}
+
+#glow-btn:hover::before {
+    opacity: 1;
+    transform: scale(1.02);
+}
+
+/* Active/Click Effect */
+#glow-btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 10px #ffe600;
+}
+
+#glow-btn:active::before {
+    opacity: 0.8;
+    transform: scale(0.98);
+}
+
+.btn-text {
+    position: relative;
+    z-index: 2;
+}
